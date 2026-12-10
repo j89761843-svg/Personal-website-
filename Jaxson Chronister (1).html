@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaxson Chronister</title>
+<meta name="claude:search" content="A student photography and Photoshop portfolio with five pages: home, early works, elements photos, composition exploration and Photoshop practice. Editorial, photo-first layout in black and white with mixed-size photo frames and written reflections. Similar to a minimal photographer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f3f1; --text:#18191b; --muted:#6a6c72; --line:#d9d9d5; --slot:#e6e6e2; --frame:rgba(24,25,27,.14);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101113; --text:#f0f0f1; --muted:#9b9da4; --line:#25272b; --slot:#1b1c1f; --frame:rgba(240,240,241,.16); color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101113; --text:#f0f0f1; --muted:#9b9da4; --line:#25272b; --slot:#1b1c1f; --frame:rgba(240,240,241,.16); color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:3px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg)}
+.bar{max-width:1160px;margin:0 auto;padding:18px 28px;display:flex;align-items:baseline;justify-content:space-between;gap:28px}
+.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;white-space:nowrap;padding:2px 0;text-underline-offset:7px;text-decoration-thickness:2px}
+nav a:hover{color:var(--text)}
+nav a[aria-current="page"]{color:var(--text);text-decoration:underline}
+
+main{max-width:1160px;margin:0 auto;padding:48px 28px 120px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(3.4rem,12vw,9rem);line-height:.88;letter-spacing:-0.055em;font-weight:800;margin:0 0 56px}
+.title{font-size:clamp(2.8rem,8.5vw,6.25rem);margin-bottom:40px}
+h2{font-size:1.35rem;line-height:1.15;letter-spacing:-0.025em;font-weight:700;margin:0}
+h3{font-size:.9rem;font-weight:600;margin:0 0 6px}
+p{margin:0 0 1em;max-width:60ch}
+p:last-child{margin-bottom:0}
+.ph{color:var(--muted)}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+.page{display:none}
+.page.on{display:block}
+
+.slot{position:relative;background:var(--slot);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.82rem;font-weight:500;aspect-ratio:4/3}
+.slot::before{content:"";position:absolute;inset:12px;border:1px solid var(--frame);border-radius:2px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.wide{aspect-ratio:21/9}
+.tall{aspect-ratio:3/4}
+.land{aspect-ratio:4/3}
+
+.sec{display:grid;grid-template-columns:1fr;gap:22px;padding:56px 0;border-top:1px solid var(--line)}
+@media (min-width:900px){.sec{grid-template-columns:200px 1fr;gap:56px}.sec>h2{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start}}
+.body{display:grid;gap:44px;min-width:0}
+
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:start}
+.g>*{grid-column:span 6}
+@media (min-width:700px){.g>.s2{grid-column:span 2}.g>.s3{grid-column:span 3}.g>.s4{grid-column:span 4}}
+.g>.s2.tall,.g>.s4.land{align-self:stretch}
+
+.note{border-left:2px solid var(--text);padding-left:18px}
+.notes{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pair{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:700px){.pair{grid-template-columns:3fr 2fr;gap:40px;align-items:end}.pair.flip{grid-template-columns:2fr 3fr}.pair.flip>.slot{order:2}}
+
+.mosaic{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){.mosaic{grid-template-columns:2fr 1fr}.mosaic .stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.mosaic .stack .slot{aspect-ratio:auto}}
+.mosaic .stack{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (min-width:700px){.mosaic .stack{grid-template-columns:1fr}}
+.intro{font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.35;letter-spacing:-0.015em;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;max-width:30ch}
+@media (max-width:560px){.bar{padding:14px 18px}main{padding:32px 18px 96px}nav{gap:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">Jaxson Chronister</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#early-works">Early Works</a>
+      <a href="#elements-photos">Elements Photos</a>
+      <a href="#composition-exploration">Composition Exploration</a>
+      <a href="#photoshop-practice">Photoshop Practice</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+(function(){
+  var S=function(label,cls,extra){return '<div class="slot '+(cls||'')+'">'+label+'</div>'};
+  var N=function(title,text){return '<div class="note"><h3>'+title+'</h3><p class="ph">'+text+'</p></div>'};
+  var Sec=function(h,body){return '<section class="sec"><h2>'+h+'</h2><div class="body">'+body+'</div></section>'};
+  var T=function(t){return '<h1 class="title rise">'+t+'</h1>'};
+
+  var pages={
+  'home':
+    '<h1 class="rise">Jaxson<br>Chronister</h1>'+
+    '<div class="mosaic">'+S('Best photo','land')+'<div class="stack">'+S('Best photo','land')+S('Best photo','land')+'</div></div>'+
+    '<div style="height:56px"></div>'+
+    Sec('Welcome','<p class="intro">Welcome to my photography and Photoshop portfolio.</p><p class="ph">Write a short welcome to the viewer here. Say who you are and what this site shows.</p>')+
+    Sec('What I love','<p class="ph">Write about your favorite things to photograph, edit, and more, and why you like them.</p>'),
+
+  'early-works':
+    T('Early Works')+
+    Sec('Flat lay','<div class="pair">'+S('Flat lay photo','tall')+N('Artist statement','Add your flat lay artist statement here.')+'</div>')+
+    Sec('Manual digital photos',
+      '<div class="pair">'+S('Photo','land')+N('Reflection','Add the reflection from your slides.')+'</div>'+
+      '<div class="pair flip">'+S('Photo','land')+N('Reflection','Add the reflection from your slides.')+'</div>'+
+      '<div class="pair">'+S('Photo','land')+N('Reflection','Add the reflection from your slides.')+'</div>'),
+
+  'elements-photos':
+    T('Elements Photos')+
+    Sec('Photos','<div class="g"><div class="s4">'+S('Photo 1','land')+'</div><div class="s2">'+S('Photo 2','tall')+'</div><div class="s2">'+S('Photo 3','tall')+'</div><div class="s4">'+S('Photo 4','land')+'</div></div>')+
+    Sec('Reflections','<div class="notes">'+N('Photo 1','Add your reflection here.')+N('Photo 2','Add your reflection here.')+N('Photo 3','Add your reflection here.')+N('Photo 4','Add your reflection here.')+'</div>'),
+
+  'composition-exploration':
+    T('Composition Exploration')+
+    Sec('Depth and basic composition','<div class="g"><div class="s6">'+S('Photo','wide')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div></div>'+N('Reflection','Add your reflection on the depth and basic composition photos.'))+
+    Sec('Advanced composition','<div class="g"><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s6">'+S('Photo','wide')+'</div></div>'+N('Reflection','Write a reflection on the advanced composition photos.'))+
+    Sec('Storytelling through composition','<div class="g"><div class="s2">'+S('Photo','tall')+'</div><div class="s2">'+S('Photo','tall')+'</div><div class="s2">'+S('Photo','tall')+'</div></div>'+N('My choices','Explain the choices you made for these photos.')),
+
+  'photoshop-practice':
+    T('Photoshop Practice')+
+    Sec('Photoshop animal',S('Photoshop animal','wide'))+
+    Sec('Favorite project','<div class="pair flip">'+S('Favorite project','land')+N('Why it is my favorite','Add a few sentences about why this is your favorite project.')+'</div>')+
+    Sec('Reflection','<div class="note"><p class="ph">Add a brief reflection about Photoshop. You can take it from your 6.8 reflection.</p></div>')
+  };
+
+  var app=document.getElementById('app'),links=document.querySelectorAll('#nav a');
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    if(!pages[id])id='home';
+    app.innerHTML='<div class="page on">'+pages[id]+'</div>';
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
